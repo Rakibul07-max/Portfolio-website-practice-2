@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFG Underwear — Don't just wear it, feel it.</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #f4f6f8; color: #1c1c1c; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.35; }
+    .navbar { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #e2e5e9; padding: .75rem 1.25rem; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand-block { display: flex; align-items: center; gap: .85rem; }
+    .brand-logo { background: #111; color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: .06rem; padding: .45rem .7rem; border-radius: 10px; }
+    .brand-info h1 { font-size: 1.05rem; font-weight: 800; color: #111; }
+    .brand-info p { font-size: .75rem; color: #666; }
+    .eta-pill { background: #f1f2f4; border: 1px solid #dcdde0; border-radius: 8px; padding: .35rem .65rem; font-size: .75rem; font-weight: 700; color: #111; }
+    .search-wrap { flex: 1 1 280px; max-width: 520px; }
+    .search-input { width: 100%; background: #f4f5f7; border: 1px solid #e0e2e6; border-radius: 12px; padding: .65rem 1rem; font-size: .88rem; color: #111; outline: none; }
+    .search-input:focus { background: #fff; border-color: #111; }
+    .store-layout { max-width: 1200px; margin: 1rem auto 3rem; padding: 0 1rem; display: grid; grid-template-columns: 96px 1fr; gap: 1rem; align-items: start; }
+    .category-sidebar { position: sticky; top: 76px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; }
+    .cat-tab { width: 100%; background: #fff; border: none; border-bottom: 1px solid #f0f1f3; border-left: 4px solid transparent; padding: .85rem .4rem; display: flex; flex-direction: column; align-items: center; gap: .35rem; cursor: pointer; text-align: center; color: #555; font-size: .72rem; font-weight: 600; }
+    .cat-tab:last-child { border-bottom: none; }
+    .cat-tab.active { background: #f3f4f6; border-left-color: #111; color: #111; font-weight: 800; }
+    .cat-thumb { width: 44px; height: 44px; border-radius: 10px; background: #eceef1; border: 1px solid #d5d8dc; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 800; color: #111; }
+    .feed-area { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.15rem; }
+    .feed-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; padding-bottom: .9rem; margin-bottom: 1rem; border-bottom: 1px solid #eceef1; }
+    .feed-header h2 { font-size: 1.1rem; font-weight: 800; color: #111; }
+    .feed-header span { font-size: .78rem; color: #666; background: #f3f4f6; padding: .3rem .65rem; border-radius: 999px; font-weight: 600; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: .85rem; }
+    .product-card { background: #fff; border: 1px solid #e4e6ea; border-radius: 12px; padding: .75rem; display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow .2s ease, transform .2s ease; }
+    .product-card:hover { box-shadow: 0 6px 16px rgba(0,0,0,.08); transform: translateY(-2px); }
+    .photo-frame { width: 100%; height: 140px; background: #f7f8fa; border: 1px solid #eceef1; border-radius: 10px; margin-bottom: .65rem; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .photo-frame svg { width: 100%; height: 100%; display: block; }
+    .badge-chip { position: absolute; top: 6px; left: 6px; background: #111; color: #fff; font-size: .62rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; letter-spacing: .03rem; text-transform: uppercase; }
+    .eta-mini { display: inline-flex; align-items: center; gap: 4px; background: #f2f3f5; color: #333; font-size: .65rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; margin-bottom: .4rem; width: fit-content; }
+    .product-name { font-size: .88rem; font-weight: 700; color: #111; margin-bottom: .2rem; }
+    .product-variant { font-size: .75rem; color: #777; margin-bottom: .75rem; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f0f1f3; padding-top: .5rem; }
+    .price-tag { font-size: .95rem; font-weight: 800; color: #111; }
+    .edition-note { font-size: .68rem; color: #777; font-weight: 600; }
+    .hidden { display: none !important; }
+    footer { max-width: 1200px; margin: 0 auto 2rem; padding: 0 1rem; text-align: center; font-size: .78rem; color: #666; }
+    @media (max-width: 600px) {
+      .store-layout { grid-template-columns: 78px 1fr; gap: .65rem; padding: 0 .65rem; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+      .photo-frame { height: 115px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand-block">
+        <div class="brand-logo">MFG</div>
+        <div class="brand-info"><h1>MFG Underwear</h1><p>&ldquo;Don't just wear it, feel it.&rdquo;</p></div>
+        <span class="eta-pill">PORTFOLIO ARCHIVE</span>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder='Search "Chalk White", "Anime Print", "Obsidian"...' aria-label="Search MFG catalog" />
+      </div>
+    </div>
+  </header>
+
+  <div class="store-layout">
+    <aside class="category-sidebar" aria-label="Categories">
+      <button class="cat-tab active" data-cat="all"><div class="cat-thumb">ALL</div><span>All Items</span></button>
+      <button class="cat-tab" data-cat="core"><div class="cat-thumb">CORE</div><span>Classic Hole</span></button>
+      <button class="cat-tab" data-cat="anime"><div class="cat-thumb">INK</div><span>Anime Edition</span></button>
+    </aside>
+
+    <main class="feed-area">
+      <div class="feed-header">
+        <h2 id="feedTitle">All MFG Underwear Editions</h2>
+        <span>8 Designs &bull; &#8377;300 &ndash; &#8377;500 &bull; No Buttons</span>
+      </div>
+      <section class="product-grid" id="productGrid">
+        <article class="product-card" data-cat="core" data-search="chalk white classic core brief"><div><div class="photo-frame"><span class="badge-chip">CORE 01</span><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#efefef"/><path d="M35 30 H165 L155 82 L120 125 H80 L45 82 Z" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="35" y="30" width="130" height="14" fill="#222"/><text x="100" y="40" fill="#fff" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="2">MFG</text><circle cx="100" cy="80" r="18" fill="#111" stroke="#666" stroke-width="2" stroke-dasharray="3 2"/></svg></div><div class="eta-mini">PURE COTTON</div><h3 class="product-name">Chalk White Vent Brief</h3><p class="product-variant">1 Piece &bull; Central 36mm Hole</p></div><div class="price-row"><span class="price-tag">&#8377;300</span><span class="edition-note">Core</span></div></article>
+        <article class="product-card" data-cat="core" data-search="ash grey heather trunk core"><div><div class="photo-frame"><span class="badge-chip">CORE 02</span><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#f5f5f5"/><path d="M35 28 H165 L162 118 H112 L100 96 L88 118 H38 Z" fill="#c8c8c8" stroke="#111" stroke-width="2.5"/><rect x="35" y="28" width="130" height="14" fill="#111"/><text x="100" y="38" fill="#fff" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="2">MFG</text><circle cx="100" cy="68" r="17" fill="#0d0d0d" stroke="#444" stroke-width="2" stroke-dasharray="3 2"/></svg></div><div class="eta-mini">AIR WEAVE</div><h3 class="product-name">Ash Grey Airflow Trunk</h3><p class="product-variant">1 Piece &bull; Heather Grey</p></div><div class="price-row"><span class="price-tag">&#8377;340</span><span class="edition-note">Core</span></div></article>
+        <article class="product-card" data-cat="core" data-search="slate mist mid grey boxer core"><div><div class="photo-frame"><span class="badge-chip">CORE 03</span><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#ebebeb"/><path d="M38 25 H162 L160 126 H112 L100 98 L88 126 H40 Z" fill="#7d7d7d" stroke="#111" stroke-width="2.5"/><rect x="38" y="25" width="124" height="14" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="100" y="35" fill="#111" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="2">MFG</text><circle cx="100" cy="68" r="18" fill="#080808" stroke="#ccc" stroke-width="1.8" stroke-dasharray="3 2"/></svg></div><div class="eta-mini">ZERO CLASP</div><h3 class="product-name">Slate Mist Long Vent</h3><p class="product-variant">1 Piece &bull; Mid-Grey Knit</p></div><div class="price-row"><span class="price-tag">&#8377;375</span><span class="edition-note">Core</span></div></article>
+        <article class="product-card" data-cat="core" data-search="obsidian matte black void core"><div><div class="photo-frame"><span class="badge-chip">CORE 04</span><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#e6e6e6"/><path d="M35 30 H165 L155 84 L120 125 H80 L45 84 Z" fill="#242424" stroke="#000" stroke-width="2.5"/><rect x="35" y="30" width="130" height="14" fill="#666"/><text x="100" y="40" fill="#fff" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="2">MFG</text><circle cx="100" cy="80" r="19" fill="#000" stroke="#999" stroke-width="2" stroke-dasharray="3 2"/></svg></div><div class="eta-mini">MATTE BLACK</div><h3 class="product-name">Obsidian Void Edition</h3><p class="product-variant">1 Piece &bull; Deep Charcoal</p></div><div class="price-row"><span class="price-tag">&#8377;400</span><span class="edition-note">Core</span></div></article>
+        <article class="product-card" data-cat="anime" data-search="shadow monarch anime special edition print"><div><div class="photo-frame"><span class="badge-chip">ANIME ED.</span><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#f0f0f0"/><path d="M35 28 H165 L162 118 H112 L100 96 L88 118 H38 Z" fill="#e2e2e2" stroke="#111" stroke-width="2.5"/><polygon points="48,55 62,46 58,64 74,58 63,75 46,72" fill="#111"/><polygon points="152,55 138,46 142,64 126,58 137,75 154,72" fill="#111"/><polygon points="52,88 68,84 64,92" fill="#111"/><polygon points="148,88 132,84 136,92" fill="#111"/><rect x="35" y="28" width="130" height="14" fill="#111"/><text x="100" y="38" fill="#fff" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="2">MFG // INK</text><circle cx="100" cy="68" r="17" fill="#090909" stroke="#111" stroke-width="2" stroke-dasharray="3 2"/></svg></div><div class="eta-mini">MANGA PRINT</div><h3 class="product-name">Shadow Hunter Anime Brief</h3><p class="product-variant">Special Print &bull; Monochrome Ink</p></div><div class="price-row"><span class="price-tag">&#8377;440</span><span class="edition-note">Special</span></div></article>
+        <article class="product-card" data-cat="anime" data-search="shinobi leaf anime special edition print"><div><div class="photo-frame"><span class="badge-chip">ANIME ED.</span><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#ebebeb"/><path d="M35 30 H165 L155 84 L120 125 H80 L45 84 Z" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="52" y="54" width="24" height="12" rx="2" fill="#bbb" stroke="#111" stroke-width="1.5"/><circle cx="64" cy="60" r="3" fill="none" stroke="#111" stroke-width="1.5"/><rect x="124" y="54" width="24" height="12" rx="2" fill="#bbb" stroke="#111" stroke-width="1.5"/><path d="M132 60 H140" stroke="#111" stroke-width="1.5"/><rect x="35" y="30" width="130" height="14" fill="#222"/><text x="100" y="40" fill="#fff" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="2">MFG // INK</text><circle cx="100" cy="82" r="18" fill="#0c0c0c" stroke="#555" stroke-width="2" stroke-dasharray="3 2"/></svg></div><div class="eta-mini">MANGA PRINT</div><h3 class="product-name">Shinobi Scroll Edition</h3><p class="product-variant">Special Print &bull; Grey &amp; White</p></div><div class="price-row"><span class="price-tag">&#8377;465</span><span class="edition-note">Special</span></div></article>
+        <article class="product-card" data-cat="anime" data-search="saiyan aura anime special edition print"><div><div class="photo-frame"><span class="badge-chip">ANIME ED.</span><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#f3f3f3"/><path d="M35 28 H165 L162 118 H112 L100 96 L88 118 H38 Z" fill="#333" stroke="#111" stroke-width="2.5"/><polyline points="50,48 64,62 54,74 70,95" fill="none" stroke="#fff" stroke-width="2"/><polyline points="150,48 136,62 146,74 130,95" fill="none" stroke="#fff" stroke-width="2"/><circle cx="62" cy="104" r="7" fill="none" stroke="#ccc" stroke-width="1.5"/><circle cx="138" cy="104" r="7" fill="none" stroke="#ccc" stroke-width="1.5"/><rect x="35" y="28" width="130" height="14" fill="#111"/><text x="100" y="38" fill="#fff" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="2">MFG // INK</text><circle cx="100" cy="68" r="17" fill="#050505" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 2"/></svg></div><div class="eta-mini">MANGA PRINT</div><h3 class="product-name">Ultra Aura Anime Trunk</h3><p class="product-variant">Special Print &bull; Charcoal Ink</p></div><div class="price-row"><span class="price-tag">&#8377;485</span><span class="edition-note">Special</span></div></article>
+        <article class="product-card" data-cat="anime" data-search="soul reaper hollow mask anime special edition print"><div><div class="photo-frame"><span class="badge-chip">LIMITED</span><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#eaeaea"/><path d="M35 28 H165 L162 118 H112 L100 96 L88 118 H38 Z" fill="#d4d4d4" stroke="#111" stroke-width="2.5"/><ellipse cx="60" cy="72" rx="13" ry="17" fill="#fff" stroke="#111" stroke-width="1.8"/><circle cx="56" cy="69" r="2.5" fill="#111"/><circle cx="64" cy="69" r="2.5" fill="#111"/><path d="M54 78 H66" stroke="#111" stroke-width="1.5"/><ellipse cx="140" cy="72" rx="13" ry="17" fill="#111"/><circle cx="136" cy="69" r="2.5" fill="#fff"/><circle cx="144" cy="69" r="2.5" fill="#fff"/><path d="M134 78 H146" stroke="#fff" stroke-width="1.5"/><rect x="35" y="28" width="130" height="14" fill="#111"/><text x="100" y="38" fill="#fff" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="2">MFG // INK</text><circle cx="100" cy="68" r="17" fill="#080808" stroke="#333" stroke-width="2" stroke-dasharray="3 2"/></svg></div><div class="eta-mini">COLLECTOR</div><h3 class="product-name">Hollow Mask Anime Edition</h3><p class="product-variant">Special Print &bull; Halftone Art</p></div><div class="price-row"><span class="price-tag">&#8377;500</span><span class="edition-note">Limited</span></div></article>
+      </section>
+    </main>
+  </div>
+  <footer>MFG Underwear &bull; &ldquo;Don't just wear it, feel it.&rdquo; &bull; Monochrome Portfolio Concept</footer>
+  <script>
+    const tabs = document.querySelectorAll(".cat-tab");
+    const cards = document.querySelectorAll(".product-card");
+    const searchInput = document.getElementById("searchInput");
+    const feedTitle = document.getElementById("feedTitle");
+    let selectedCat = "all";
+    const titles = {
+      all: "All MFG Underwear Editions",
+      core: "Classic Hole — Core Monochrome Series",
+      anime: "Special Edition — Printed Anime Series"
+    };
+    function filterProducts() {
+      const term = searchInput.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const matchesCat = selectedCat === "all" || card.dataset.cat === selectedCat;
+        const text = `${card.dataset.search} ${card.textContent}`.toLowerCase();
+        const matchesSearch = !term || text.includes(term);
+        card.classList.toggle("hidden", !(matchesCat && matchesSearch));
+      });
+    }
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        selectedCat = tab.dataset.cat;
+        feedTitle.textContent = titles[selectedCat];
+        filterProducts();
+      });
+    });
+    searchInput.addEventListener("input", filterProducts);
+  </script>
+</body>
+</html>
